@@ -1,0 +1,1838 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="SmartStock AI - Enterprise Smart Warehouse Operations & Autonomous Order Fulfillment Control Center. Detect. Decide. Deliver.">
+  <title>SmartStock AI | Smart Warehouse Operations & Fulfillment</title>
+
+  <!-- Google Fonts: Outfit, Inter, JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Font Awesome 6 -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <!-- Chart.js CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <!-- Canvas Confetti CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.2/dist/confetti.browser.min.js"></script>
+
+  <!-- Main Stylesheet -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-layout">
+    
+    <!-- SIDEBAR NAVIGATION -->
+    <aside class="app-sidebar" id="appSidebar">
+      <div class="sidebar-header">
+        <div class="brand-logo">
+          <div class="logo-icon-wrap">
+            <i class="fa-solid fa-boxes-stacked"></i>
+            <span class="pulse-ring"></span>
+          </div>
+          <div class="brand-text">
+            <div class="brand-title">SmartStock <span class="ai-badge">AI</span></div>
+            <div class="brand-tagline">Detect. Decide. Deliver.</div>
+          </div>
+        </div>
+        <button class="mobile-close-btn" id="mobileCloseBtn" aria-label="Close Navigation">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <!-- System Live Status Pill -->
+      <div class="system-status-banner">
+        <div class="status-indicator live"></div>
+        <div class="status-info">
+          <span class="status-title">Decision Engine</span>
+          <span class="status-sub" id="engineStatusText">Autonomous Mode • Optimal</span>
+        </div>
+        <span class="latency-badge" id="engineLatency">14ms</span>
+      </div>
+
+      <!-- Navigation Links -->
+      <nav class="sidebar-nav">
+        <div class="nav-section-label">OPERATIONS CONTROL</div>
+        <a href="#dashboard" class="nav-link active" data-view="dashboard">
+          <i class="fa-solid fa-gauge-high"></i>
+          <span>Dashboard</span>
+          <span class="nav-badge count" id="badgeTotalOrders">16</span>
+        </a>
+        <a href="#decision-engine" class="nav-link" data-view="decision-engine">
+          <i class="fa-solid fa-brain"></i>
+          <span>AI Decision Engine</span>
+          <span class="nav-badge pulse-badge" id="badgeRecommendations">3</span>
+        </a>
+        <a href="#orders" class="nav-link" data-view="orders">
+          <i class="fa-solid fa-cart-flatbed-suitcase"></i>
+          <span>Orders & SLA</span>
+          <span class="nav-badge alert" id="badgeUrgentOrders">4</span>
+        </a>
+        <a href="#inventory" class="nav-link" data-view="inventory">
+          <i class="fa-solid fa-warehouse"></i>
+          <span>Inventory & Stock</span>
+          <span class="nav-badge warning" id="badgeLowStock">3</span>
+        </a>
+        <a href="#allocation" class="nav-link" data-view="allocation">
+          <i class="fa-solid fa-diagram-project"></i>
+          <span>Allocation Engine</span>
+        </a>
+
+        <div class="nav-section-label">FULFILLMENT PIPELINE</div>
+        <a href="#picking" class="nav-link" data-view="picking">
+          <i class="fa-solid fa-dolly"></i>
+          <span>Picking & 2D Map</span>
+          <span class="nav-badge count" id="badgePendingPicks">4</span>
+        </a>
+        <a href="#packing" class="nav-link" data-view="packing">
+          <i class="fa-solid fa-box-open"></i>
+          <span>Packing & QC</span>
+          <span class="nav-badge count" id="badgePendingPacks">3</span>
+        </a>
+        <a href="#exceptions" class="nav-link" data-view="exceptions">
+          <i class="fa-solid fa-triangle-exclamation"></i>
+          <span>Exception Center</span>
+          <span class="nav-badge danger" id="badgeExceptions">2</span>
+        </a>
+        <a href="#dispatch" class="nav-link" data-view="dispatch">
+          <i class="fa-solid fa-truck-fast"></i>
+          <span>Dispatch & Logistics</span>
+          <span class="nav-badge success" id="badgeReadyDispatch">3</span>
+        </a>
+
+        <div class="nav-section-label">INTELLIGENCE & FORECASTING</div>
+        <a href="#restock" class="nav-link" data-view="restock">
+          <i class="fa-solid fa-cart-arrow-down"></i>
+          <span>Demand & Reorder</span>
+        </a>
+        <a href="#analytics" class="nav-link" data-view="analytics">
+          <i class="fa-solid fa-chart-line"></i>
+          <span>Analytics & Heatmaps</span>
+        </a>
+      </nav>
+
+      <!-- Sidebar Footer User Profile -->
+      <div class="sidebar-footer">
+        <div class="user-profile-widget">
+          <div class="avatar-wrap">
+            <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=100&auto=format&fit=crop&q=80" alt="Sarah Chen" class="user-avatar">
+            <span class="user-status-dot online"></span>
+          </div>
+          <div class="user-details">
+            <div class="user-name">Sarah Chen</div>
+            <div class="user-role">Lead Operations Dir.</div>
+          </div>
+          <button class="icon-button-subtle" title="Warehouse Settings" id="settingsBtn">
+            <i class="fa-solid fa-gear"></i>
+          </button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- MAIN APP CONTENT AREA -->
+    <div class="app-main">
+      
+      <!-- TOP NAVBAR -->
+      <header class="top-navbar">
+        <div class="nav-left">
+          <button class="mobile-toggle-btn" id="mobileToggleBtn" aria-label="Open Sidebar Menu">
+            <i class="fa-solid fa-bars-staggered"></i>
+          </button>
+          
+          <div class="breadcrumb-trail" id="breadcrumbTrail">
+            <span class="crumb-root"><i class="fa-solid fa-warehouse"></i> Hub Alpha-4</span>
+            <span class="crumb-separator"><i class="fa-solid fa-chevron-right"></i></span>
+            <span class="crumb-current" id="currentViewName">Operations Dashboard</span>
+          </div>
+        </div>
+
+        <!-- Global Search Input -->
+        <div class="global-search-container">
+          <i class="fa-solid fa-magnifying-glass search-icon"></i>
+          <input type="text" id="globalSearchInput" placeholder="Search orders, SKU, location, exceptions (e.g. #1042, SKU-A102, Aisle 4)..." autocomplete="off">
+          <kbd class="search-shortcut">Ctrl + K</kbd>
+
+          <!-- Search Dropdown Quick Preview -->
+          <div class="search-results-dropdown" id="searchResultsDropdown"></div>
+        </div>
+
+        <!-- Right Header Actions -->
+        <div class="nav-right">
+          
+          <!-- Interactive 15-Step Demo Scenario Trigger -->
+          <button class="btn btn-demo pulse-glow" id="launchDemoBtn" title="Launch 15-step intelligent automated warehouse simulation">
+            <i class="fa-solid fa-wand-magic-sparkles"></i>
+            <span>Run Smart Demo</span>
+          </button>
+
+          <!-- Live Simulation Control -->
+          <div class="sim-control-pill" title="Live Clock & Event Generator">
+            <button class="sim-play-pause" id="simPlayPauseBtn" title="Pause / Resume Live Simulation">
+              <i class="fa-solid fa-play" id="simPlayIcon"></i>
+            </button>
+            <span class="sim-clock" id="simLiveClock">10:42:15 AM</span>
+            <span class="sim-badge">SIM LIVE</span>
+          </div>
+
+          <!-- Notification Drawer Trigger -->
+          <div class="notification-wrap">
+            <button class="icon-button" id="notifTriggerBtn" aria-label="Notifications">
+              <i class="fa-solid fa-bell"></i>
+              <span class="notif-count-badge" id="notifCountBadge">4</span>
+            </button>
+            
+            <!-- Notification Dropdown Panel -->
+            <div class="notification-panel" id="notificationPanel">
+              <div class="notif-header">
+                <div class="notif-header-title">
+                  <i class="fa-solid fa-bell"></i> Real-Time Notifications
+                </div>
+                <div class="notif-actions">
+                  <button class="text-btn" id="markAllNotifsRead">Mark All Read</button>
+                  <button class="text-btn text-danger" id="clearAllNotifs">Clear</button>
+                </div>
+              </div>
+              <div class="notif-filters">
+                <button class="notif-tab active" data-notif-filter="all">All (<span id="notifTotalCount">4</span>)</button>
+                <button class="notif-tab" data-notif-filter="alert">Alerts</button>
+                <button class="notif-tab" data-notif-filter="exception">Exceptions</button>
+                <button class="notif-tab" data-notif-filter="dispatch">Dispatch</button>
+              </div>
+              <div class="notif-list" id="notifListContainer">
+                <!-- Injected via JavaScript -->
+              </div>
+            </div>
+          </div>
+
+          <!-- Theme Toggle (Dark / Light) -->
+          <button class="icon-button" id="themeToggleBtn" aria-label="Toggle Theme" title="Toggle Light / Dark Mode">
+            <i class="fa-solid fa-moon" id="themeIcon"></i>
+          </button>
+
+          <!-- Quick Actions Button -->
+          <button class="btn btn-primary btn-sm" id="quickNewOrderBtn">
+            <i class="fa-solid fa-plus"></i>
+            <span>New Order</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- VIEW CONTAINER (Dynamically toggles based on navigation) -->
+      <main class="main-content" id="mainContent">
+        
+        <!-- ======================================================== -->
+        <!-- VIEW 1: DASHBOARD OVERVIEW                               -->
+        <!-- ======================================================== -->
+        <section class="view-section active" id="view-dashboard">
+          
+          <!-- Hero Live Header Bar -->
+          <div class="dashboard-hero-banner">
+            <div class="hero-text-block">
+              <h1 class="hero-title">Smart Warehouse Control Center <span class="badge-pill">Zone 4 Active</span></h1>
+              <p class="hero-subtitle">Real-time autonomous tracking, dynamic order prioritization, inventory conflict resolution & bottleneck mitigation.</p>
+            </div>
+            <div class="hero-actions-block">
+              <button class="btn btn-secondary btn-sm" id="refreshMetricsBtn">
+                <i class="fa-solid fa-arrows-rotate"></i> Sync State
+              </button>
+              <button class="btn btn-accent btn-sm" onclick="switchView('decision-engine')">
+                <i class="fa-solid fa-brain"></i> 3 Pending AI Decisions
+              </button>
+            </div>
+          </div>
+
+          <!-- 10 SUMMARY KPI METRIC CARDS -->
+          <div class="kpi-grid">
+            <!-- 1. Total Orders -->
+            <div class="kpi-card" onclick="switchView('orders')">
+              <div class="kpi-icon-wrap primary">
+                <i class="fa-solid fa-clipboard-list"></i>
+              </div>
+              <div class="kpi-content">
+                <div class="kpi-label">TOTAL ORDERS</div>
+                <div class="kpi-value" id="kpiTotalOrders">16</div>
+                <div class="kpi-trend positive">
+                  <i class="fa-solid fa-arrow-trend-up"></i> +14% vs yesterday
+                </div>
+              </div>
+              <div class="kpi-status-bar primary"></div>
+            </div>
+
+            <!-- 2. Urgent Orders -->
+            <div class="kpi-card highlight-urgent" onclick="filterOrdersByPriority('Critical')">
+              <div class="kpi-icon-wrap danger pulse-danger">
+                <i class="fa-solid fa-bolt-lightning"></i>
+              </div>
+              <div class="kpi-content">
+                <div class="kpi-label">URGENT ORDERS</div>
+                <div class="kpi-value text-danger" id="kpiUrgentOrders">4</div>
+                <div class="kpi-trend danger">
+                  <i class="fa-solid fa-arrow-trend-up"></i> Priority score &gt; 85
+                </div>
+              </div>
+              <div class="kpi-status-bar danger"></div>
+            </div>
+
+            <!-- 3. Available Inventory -->
+            <div class="kpi-card" onclick="switchView('inventory')">
+              <div class="kpi-icon-wrap success">
+                <i class="fa-solid fa-boxes-packing"></i>
+              </div>
+              <div class="kpi-content">
+                <div class="kpi-label">AVAILABLE INVENTORY</div>
+                <div class="kpi-value" id="kpiAvailableStock">1,482</div>
+                <div class="kpi-trend positive">
+                  <i class="fa-solid fa-circle-check"></i> 89.4% capacity
+                </div>
+              </div>
+              <div class="kpi-status-bar success"></div>
+            </div>
+
+            <!-- 4. Low Stock Items -->
+            <div class="kpi-card" onclick="filterInventoryByStatus('Low Stock')">
+              <div class="kpi-icon-wrap warning">
+                <i class="fa-solid fa-triangle-exclamation"></i>
+              </div>
+              <div class="kpi-content">
+                <div class="kpi-label">LOW STOCK ITEMS</div>
+                <div class="kpi-value text-warning" id="kpiLowStock">3</div>
+                <div class="kpi-trend warning">
+                  <i class="fa-solid fa-clock"></i> &lt; 3 days coverage
+                </div>
+              </div>
+              <div class="kpi-status-bar warning"></div>
+            </div>
+
+            <!-- 5. Out-of-Stock Items -->
+            <div class="kpi-card" onclick="filterInventoryByStatus('Out of Stock')">
+              <div class="kpi-icon-wrap danger">
+                <i class="fa-solid fa-circle-xmark"></i>
+              </div>
+              <div class="kpi-content">
+                <div class="kpi-label">OUT OF STOCK</div>
+                <div class="kpi-value text-danger" id="kpiOutOfStock">1</div>
+                <div class="kpi-trend danger">
+                  <i class="fa-solid fa-truck-ramp-box"></i> 1 PO Incoming
+                </div>
+              </div>
+              <div class="kpi-status-bar danger"></div>
+            </div>
+
+            <!-- 6. Pending Picking -->
+            <div class="kpi-card" onclick="switchView('picking')">
+              <div class="kpi-icon-wrap info">
+                <i class="fa-solid fa-dolly"></i>
+              </div>
+              <div class="kpi-content">
+                <div class="kpi-label">PENDING PICKING</div>
+                <div class="kpi-value" id="kpiPendingPicking">4</div>
+                <div class="kpi-trend info">
+                  <i class="fa-solid fa-person-walking"></i> 5 Pickers active
+                </div>
+              </div>
+              <div class="kpi-status-bar info"></div>
+            </div>
+
+            <!-- 7. Pending Packing -->
+            <div class="kpi-card" onclick="switchView('packing')">
+              <div class="kpi-icon-wrap purple">
+                <i class="fa-solid fa-box-open"></i>
+              </div>
+              <div class="kpi-content">
+                <div class="kpi-label">PENDING PACKING</div>
+                <div class="kpi-value" id="kpiPendingPacking">3</div>
+                <div class="kpi-trend purple">
+                  <i class="fa-solid fa-cubes-stacked"></i> 3 Stations active
+                </div>
+              </div>
+              <div class="kpi-status-bar purple"></div>
+            </div>
+
+            <!-- 8. Ready for Dispatch -->
+            <div class="kpi-card" onclick="switchView('dispatch')">
+              <div class="kpi-icon-wrap success">
+                <i class="fa-solid fa-truck-ramp-box"></i>
+              </div>
+              <div class="kpi-content">
+                <div class="kpi-label">READY FOR DISPATCH</div>
+                <div class="kpi-value text-success" id="kpiReadyDispatch">3</div>
+                <div class="kpi-trend positive">
+                  <i class="fa-solid fa-clock-rotate-left"></i> Courier pickup 2:00 PM
+                </div>
+              </div>
+              <div class="kpi-status-bar success"></div>
+            </div>
+
+            <!-- 9. Exceptions -->
+            <div class="kpi-card highlight-danger" onclick="switchView('exceptions')">
+              <div class="kpi-icon-wrap danger">
+                <i class="fa-solid fa-bell-slash"></i>
+              </div>
+              <div class="kpi-content">
+                <div class="kpi-label">ACTIVE EXCEPTIONS</div>
+                <div class="kpi-value text-danger" id="kpiExceptions">2</div>
+                <div class="kpi-trend danger">
+                  <i class="fa-solid fa-triangle-exclamation"></i> Action required
+                </div>
+              </div>
+              <div class="kpi-status-bar danger"></div>
+            </div>
+
+            <!-- 10. Today's Dispatches -->
+            <div class="kpi-card" onclick="switchView('dispatch')">
+              <div class="kpi-icon-wrap cyan">
+                <i class="fa-solid fa-paper-plane"></i>
+              </div>
+              <div class="kpi-content">
+                <div class="kpi-label">TODAY'S DISPATCHES</div>
+                <div class="kpi-value text-cyan" id="kpiTodayDispatches">9</div>
+                <div class="kpi-trend positive">
+                  <i class="fa-solid fa-arrow-trend-up"></i> 98.2% On-time SLA
+                </div>
+              </div>
+              <div class="kpi-status-bar cyan"></div>
+            </div>
+          </div>
+
+          <!-- SMART DECISION ENGINE: AI LIVE RECOMMENDATIONS SECTION -->
+          <div class="section-container mt-4">
+            <div class="section-header-modern">
+              <div class="section-title-wrap">
+                <div class="ai-sparkle-icon"><i class="fa-solid fa-microchip"></i></div>
+                <div>
+                  <h2 class="section-heading">AI Smart Recommendations Engine</h2>
+                  <p class="section-subheading">Real-time heuristics analyzing inventory constraints, order priorities, transit bottlenecks, and fulfillment risks.</p>
+                </div>
+              </div>
+              <div class="badge badge-ai-live">
+                <span class="live-dot"></span> Autonomous Rules Active
+              </div>
+            </div>
+
+            <!-- DYNAMIC RECOMMENDATION CARDS -->
+            <div class="recommendations-grid" id="dashboardRecGrid">
+              <!-- Dynamically rendered via JS -->
+            </div>
+          </div>
+
+          <!-- SPLIT LAYOUT: LIVE FULFILLMENT PIPELINE & REAL-TIME ACTIVITY FEED -->
+          <div class="two-column-grid mt-4">
+            
+            <!-- Left: Live Pipeline Summary & Quick Actions -->
+            <div class="card card-dark">
+              <div class="card-header-styled">
+                <div class="card-title-styled">
+                  <i class="fa-solid fa-network-wired text-cyan"></i>
+                  <span>Live Fulfillment Workflow Pipeline</span>
+                </div>
+                <span class="badge badge-info">16 Active Jobs</span>
+              </div>
+              <div class="card-body">
+                <div class="pipeline-flow-tracker">
+                  <div class="flow-step-box" onclick="filterOrdersByStatus('Created')">
+                    <div class="flow-num" id="pipeCreated">3</div>
+                    <div class="flow-name">Created</div>
+                    <div class="flow-sub">Unchecked</div>
+                  </div>
+                  <div class="flow-arrow"><i class="fa-solid fa-angle-right"></i></div>
+
+                  <div class="flow-step-box" onclick="filterOrdersByStatus('Allocated')">
+                    <div class="flow-num" id="pipeAllocated">3</div>
+                    <div class="flow-name">Allocated</div>
+                    <div class="flow-sub">Stock Bound</div>
+                  </div>
+                  <div class="flow-arrow"><i class="fa-solid fa-angle-right"></i></div>
+
+                  <div class="flow-step-box" onclick="filterOrdersByStatus('Picking')">
+                    <div class="flow-num" id="pipePicking">4</div>
+                    <div class="flow-name">Picking</div>
+                    <div class="flow-sub">In Transit</div>
+                  </div>
+                  <div class="flow-arrow"><i class="fa-solid fa-angle-right"></i></div>
+
+                  <div class="flow-step-box" onclick="filterOrdersByStatus('Packing')">
+                    <div class="flow-num" id="pipePacking">3</div>
+                    <div class="flow-name">Packing & QC</div>
+                    <div class="flow-sub">Stations 1-3</div>
+                  </div>
+                  <div class="flow-arrow"><i class="fa-solid fa-angle-right"></i></div>
+
+                  <div class="flow-step-box" onclick="filterOrdersByStatus('Ready to Dispatch')">
+                    <div class="flow-num" id="pipeReady">3</div>
+                    <div class="flow-name">Ready</div>
+                    <div class="flow-sub">Manifested</div>
+                  </div>
+                  <div class="flow-arrow"><i class="fa-solid fa-angle-right"></i></div>
+
+                  <div class="flow-step-box completed" onclick="filterOrdersByStatus('Dispatched')">
+                    <div class="flow-num text-success" id="pipeDispatched">9</div>
+                    <div class="flow-name">Dispatched</div>
+                    <div class="flow-sub">In Transit</div>
+                  </div>
+                </div>
+
+                <!-- Warehouse Health & Bottleneck Spotlight -->
+                <div class="bottleneck-spotlight-box mt-3">
+                  <div class="spotlight-header">
+                    <div class="spotlight-title">
+                      <i class="fa-solid fa-triangle-exclamation text-warning"></i>
+                      <span>Operational Alert: <strong>Aisle 4 Congestion (+35% Picking Time)</strong></span>
+                    </div>
+                    <button class="btn btn-xs btn-outline-warning" onclick="switchView('picking')">View Map</button>
+                  </div>
+                  <p class="spotlight-desc">High SKU density in Rack B2 & B3 causing picker transit delays. Recommendation: Rebalance pick batches across Staging Hub Alpha.</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right: Real-time Live Activity Feed -->
+            <div class="card card-dark">
+              <div class="card-header-styled">
+                <div class="card-title-styled">
+                  <i class="fa-solid fa-bolt text-accent"></i>
+                  <span>Live Operations Feed & Audit Stream</span>
+                </div>
+                <span class="status-indicator live"></span>
+              </div>
+              <div class="card-body feed-body">
+                <div class="live-activity-feed" id="liveActivityFeed">
+                  <!-- Dynamically populated via JS -->
+                </div>
+              </div>
+            </div>
+
+          </div>
+
+        </section>
+
+        <!-- ======================================================== -->
+        <!-- VIEW 2: AI DECISION ENGINE DEDICATED                     -->
+        <!-- ======================================================== -->
+        <section class="view-section" id="view-decision-engine">
+          <div class="view-header-bar">
+            <div>
+              <h1 class="view-title"><i class="fa-solid fa-brain text-accent"></i> Autonomous Decision & Heuristics Engine</h1>
+              <p class="view-subtitle">SmartStock AI continuously evaluates warehouse constraints: inventory shortages, dynamic order prioritizing, route optimizations, and proactive safety buffers.</p>
+            </div>
+            <div class="header-actions">
+              <button class="btn btn-secondary" onclick="reRunAIDecisionEngine()">
+                <i class="fa-solid fa-arrows-rotate"></i> Re-evaluate Rules
+              </button>
+            </div>
+          </div>
+
+          <!-- Decision Engine Overview Metrics -->
+          <div class="grid-3-col">
+            <div class="metric-glass-card">
+              <div class="metric-title">AUTONOMOUS DECISIONS APPLIED</div>
+              <div class="metric-big-num" id="decisionsAppliedCount">38</div>
+              <div class="metric-foot text-success"><i class="fa-solid fa-shield-check"></i> 100% accuracy in stock reservations</div>
+            </div>
+            <div class="metric-glass-card">
+              <div class="metric-title">AVERAGE RESOLUTION TIME</div>
+              <div class="metric-big-num">1.4 <span class="metric-unit">sec</span></div>
+              <div class="metric-foot text-cyan"><i class="fa-solid fa-bolt"></i> Real-time JS decision loop</div>
+            </div>
+            <div class="metric-glass-card">
+              <div class="metric-title">ESTIMATED FULFILLMENT TIME SAVED</div>
+              <div class="metric-big-num">4.2 <span class="metric-unit">hrs/day</span></div>
+              <div class="metric-foot text-accent"><i class="fa-solid fa-clock"></i> Route + allocation optimization</div>
+            </div>
+          </div>
+
+          <!-- Real-Time Decision Rule Cards -->
+          <div class="section-container mt-4">
+            <h3 class="subsection-title">Active AI Decision Directives</h3>
+            <div class="ai-directives-container" id="aiDirectivesContainer">
+              <!-- Dynamically injected via script.js -->
+            </div>
+          </div>
+
+          <!-- Formula & Priority Explainer Box -->
+          <div class="card card-dark mt-4">
+            <div class="card-header-styled">
+              <div class="card-title-styled">
+                <i class="fa-solid fa-calculator text-cyan"></i>
+                <span>Smart Priority Score Calculation Formula</span>
+              </div>
+            </div>
+            <div class="card-body">
+              <div class="formula-grid">
+                <div class="formula-card">
+                  <div class="formula-weight">40%</div>
+                  <div class="formula-name">Customer Tier</div>
+                  <div class="formula-desc">Enterprise SLA / VIP / Prime / Standard tier weight</div>
+                </div>
+                <div class="formula-plus">+</div>
+                <div class="formula-card">
+                  <div class="formula-weight">30%</div>
+                  <div class="formula-name">Delivery Urgency</div>
+                  <div class="formula-desc">Cutoff time proximity (Same Day &gt; Next Day &gt; Standard)</div>
+                </div>
+                <div class="formula-plus">+</div>
+                <div class="formula-card">
+                  <div class="formula-weight">20%</div>
+                  <div class="formula-name">Order Age</div>
+                  <div class="formula-desc">Elapsed time since creation to prevent fulfillment starvation</div>
+                </div>
+                <div class="formula-plus">+</div>
+                <div class="formula-card">
+                  <div class="formula-weight">10%</div>
+                  <div class="formula-name">Stock Availability</div>
+                  <div class="formula-desc">Immediate pick readiness vs partial inbound wait</div>
+                </div>
+              </div>
+              <div class="formula-example-bar">
+                <strong>Live Example:</strong> Order #1042 (Enterprise Tier = 100 × 0.40) + (Same Day = 100 × 0.30) + (Age 2.5h = 70 × 0.20) + (In Stock = 80 × 0.10) = <span class="score-pill critical">92 / 100 (CRITICAL)</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ======================================================== -->
+        <!-- VIEW 3: ORDER MANAGEMENT & SLA                           -->
+        <!-- ======================================================== -->
+        <section class="view-section" id="view-orders">
+          <div class="view-header-bar">
+            <div>
+              <h1 class="view-title"><i class="fa-solid fa-cart-flatbed-suitcase text-primary"></i> Order Management & Priority Queue</h1>
+              <p class="view-subtitle">Real-time priority scoring, inventory pre-allocation checks, picker dispatch, and fulfillment SLA tracking.</p>
+            </div>
+            <div class="header-actions">
+              <button class="btn btn-outline-primary" id="autoAllocateAllBtn">
+                <i class="fa-solid fa-diagram-project"></i> Auto-Allocate All
+              </button>
+              <button class="btn btn-primary" id="openCreateOrderModalBtn">
+                <i class="fa-solid fa-plus"></i> Create New Order
+              </button>
+            </div>
+          </div>
+
+          <!-- Orders Filters & Search Bar -->
+          <div class="table-controls-bar">
+            <div class="filter-group">
+              <div class="search-input-wrap">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <input type="text" id="orderSearchInput" placeholder="Filter orders by ID, customer, SKU...">
+              </div>
+
+              <!-- Priority Filter -->
+              <select id="orderPriorityFilter" class="form-select-custom">
+                <option value="All">All Priorities</option>
+                <option value="Critical">Critical Priority</option>
+                <option value="High">High Priority</option>
+                <option value="Medium">Medium Priority</option>
+                <option value="Low">Low Priority</option>
+              </select>
+
+              <!-- Status Filter -->
+              <select id="orderStatusFilter" class="form-select-custom">
+                <option value="All">All Statuses</option>
+                <option value="Created">Created</option>
+                <option value="Inventory Check">Inventory Check</option>
+                <option value="Allocated">Allocated</option>
+                <option value="Picking">Picking</option>
+                <option value="Packing">Packing</option>
+                <option value="Quality Check">Quality Check</option>
+                <option value="Ready to Dispatch">Ready to Dispatch</option>
+                <option value="Dispatched">Dispatched</option>
+                <option value="Completed">Completed</option>
+                <option value="Exception">Exception</option>
+              </select>
+
+              <!-- Sort Option -->
+              <select id="orderSortFilter" class="form-select-custom">
+                <option value="priority-desc">Sort: Priority Score (High to Low)</option>
+                <option value="priority-asc">Sort: Priority Score (Low to High)</option>
+                <option value="date-desc">Sort: Newest First</option>
+                <option value="date-asc">Sort: Oldest First</option>
+              </select>
+            </div>
+
+            <div class="table-stats-pill">
+              Showing <span id="ordersCountDisplay">16</span> Orders
+            </div>
+          </div>
+
+          <!-- ORDERS DATA TABLE -->
+          <div class="table-responsive-card">
+            <table class="data-table" id="ordersTable">
+              <thead>
+                <tr>
+                  <th>Order ID</th>
+                  <th>Customer & Tier</th>
+                  <th>Order Date</th>
+                  <th>Priority Score</th>
+                  <th>Items & Qty</th>
+                  <th>Status</th>
+                  <th>Payment</th>
+                  <th>Expected Dispatch</th>
+                  <th>Assigned Picker</th>
+                  <th class="text-right">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="ordersTableBody">
+                <!-- Injected dynamically via JS -->
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- ======================================================== -->
+        <!-- VIEW 4: INVENTORY & STOCK MANAGEMENT                     -->
+        <!-- ======================================================== -->
+        <section class="view-section" id="view-inventory">
+          <div class="view-header-bar">
+            <div>
+              <h1 class="view-title"><i class="fa-solid fa-warehouse text-success"></i> Inventory & Warehouse Stock</h1>
+              <p class="view-subtitle">SKU-level stock positions across Aisles A-C, safety thresholds, damaged quarantine, and active inbound purchase orders.</p>
+            </div>
+            <div class="header-actions">
+              <button class="btn btn-outline-success" id="receiveInboundStockBtn">
+                <i class="fa-solid fa-truck-ramp-box"></i> Receive Inbound PO
+              </button>
+              <button class="btn btn-primary" id="openAddProductModalBtn">
+                <i class="fa-solid fa-plus"></i> Add Product SKU
+              </button>
+            </div>
+          </div>
+
+          <!-- Inventory Filter Controls -->
+          <div class="table-controls-bar">
+            <div class="filter-group">
+              <div class="search-input-wrap">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <input type="text" id="inventorySearchInput" placeholder="Search SKU, product name, location...">
+              </div>
+
+              <select id="inventoryCategoryFilter" class="form-select-custom">
+                <option value="All">All Categories</option>
+                <option value="Peripherals">Peripherals</option>
+                <option value="Cables & Power">Cables & Power</option>
+                <option value="Audio & Video">Audio & Video</option>
+                <option value="Ergonomics">Ergonomics</option>
+                <option value="Displays">Displays</option>
+              </select>
+
+              <select id="inventoryStatusFilter" class="form-select-custom">
+                <option value="All">All Stock Statuses</option>
+                <option value="Healthy">🟢 Healthy Stock</option>
+                <option value="Low Stock">🟡 Low Stock (&lt; Reorder)</option>
+                <option value="Out of Stock">🔴 Out of Stock</option>
+                <option value="Damaged">🟠 Has Damaged Units</option>
+                <option value="Incoming">🔵 Incoming PO Scheduled</option>
+              </select>
+            </div>
+
+            <div class="table-stats-pill">
+              Showing <span id="inventoryCountDisplay">22</span> Products
+            </div>
+          </div>
+
+          <!-- INVENTORY DATA TABLE -->
+          <div class="table-responsive-card">
+            <table class="data-table" id="inventoryTable">
+              <thead>
+                <tr>
+                  <th>SKU</th>
+                  <th>Product Name & Category</th>
+                  <th>Warehouse Location</th>
+                  <th>Available</th>
+                  <th>Reserved</th>
+                  <th>Damaged</th>
+                  <th>Reorder Level</th>
+                  <th>Incoming</th>
+                  <th>Stock Status</th>
+                  <th class="text-right">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="inventoryTableBody">
+                <!-- Injected dynamically via JS -->
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- ======================================================== -->
+        <!-- VIEW 5: DYNAMIC ALLOCATION ENGINE                        -->
+        <!-- ======================================================== -->
+        <section class="view-section" id="view-allocation">
+          <div class="view-header-bar">
+            <div>
+              <h1 class="view-title"><i class="fa-solid fa-diagram-project text-cyan"></i> Inventory Allocation Engine</h1>
+              <p class="view-subtitle">Intelligent multi-order stock arbitration. Critical SLA orders receive available inventory before lower-priority orders with clear decision rationale.</p>
+            </div>
+            <div class="header-actions">
+              <button class="btn btn-primary" id="runAllocationSimBtn">
+                <i class="fa-solid fa-play"></i> Re-Calculate All Allocations
+              </button>
+            </div>
+          </div>
+
+          <!-- Allocation Interactive Showcase Card -->
+          <div class="card card-dark">
+            <div class="card-header-styled">
+              <div class="card-title-styled">
+                <i class="fa-solid fa-scale-balanced text-warning"></i>
+                <span>Active Stock Conflict & Allocation Case Study: SKU-A102 (Wireless Keyboard)</span>
+              </div>
+              <span class="badge badge-warning">Scarcity Arbitration</span>
+            </div>
+            <div class="card-body">
+              <div class="allocation-case-study">
+                <div class="stock-pool-banner">
+                  <div class="pool-stat">
+                    <span class="stat-label">Physical Available Units:</span>
+                    <span class="stat-num text-warning" id="allocAvailableStock">7 Units</span>
+                  </div>
+                  <div class="pool-stat">
+                    <span class="stat-label">Total Requested Demand:</span>
+                    <span class="stat-num text-danger">15 Units</span>
+                  </div>
+                  <div class="pool-stat">
+                    <span class="stat-label">Scheduled Inbound PO:</span>
+                    <span class="stat-num text-cyan">+25 Units (Arriving in 18 hrs)</span>
+                  </div>
+                </div>
+
+                <!-- Two Competing Orders Visualizer -->
+                <div class="competing-orders-grid mt-3">
+                  
+                  <!-- Order 1: Critical -->
+                  <div class="order-arbitration-card winner">
+                    <div class="arbitration-badge win"><i class="fa-solid fa-crown"></i> Priority Winner</div>
+                    <div class="arb-header">
+                      <div class="arb-id">Order #1042</div>
+                      <span class="score-pill critical">Score: 92 (CRITICAL)</span>
+                    </div>
+                    <div class="arb-details">
+                      <p><strong>Customer:</strong> Apex Logistics (Enterprise Tier)</p>
+                      <p><strong>Required:</strong> 10 units of SKU-A102</p>
+                      <p><strong>Allocated:</strong> <span class="text-success font-bold">7 / 10 units allocated</span></p>
+                      <p><strong>Balance:</strong> 3 units reserved from incoming PO-802</p>
+                    </div>
+                    <div class="arb-rationale">
+                      <i class="fa-solid fa-circle-info"></i>
+                      <strong>System Rationale:</strong> Enterprise SLA order with Same-Day delivery cutoff takes immediate precedence for all 7 on-hand units.
+                    </div>
+                    <button class="btn btn-sm btn-success mt-2" onclick="confirmAllocation('#1042', 'SKU-A102', 7)">
+                      <i class="fa-solid fa-check"></i> Commit Allocation
+                    </button>
+                  </div>
+
+                  <!-- Order 2: Low Priority -->
+                  <div class="order-arbitration-card deferred">
+                    <div class="arbitration-badge hold"><i class="fa-solid fa-pause"></i> Queued for Next PO</div>
+                    <div class="arb-header">
+                      <div class="arb-id">Order #1051</div>
+                      <span class="score-pill low">Score: 41 (LOW)</span>
+                    </div>
+                    <div class="arb-details">
+                      <p><strong>Customer:</strong> Casual Tech (Standard Tier)</p>
+                      <p><strong>Required:</strong> 5 units of SKU-A102</p>
+                      <p><strong>Allocated:</strong> <span class="text-warning font-bold">0 / 5 units allocated</span></p>
+                      <p><strong>Status:</strong> Automatically linked to Inbound PO-802</p>
+                    </div>
+                    <div class="arb-rationale">
+                      <i class="fa-solid fa-circle-info"></i>
+                      <strong>System Rationale:</strong> Standard ground delivery with 48h buffer. Holding order prevents urgent SLA breach on Order #1042.
+                    </div>
+                    <button class="btn btn-sm btn-outline-secondary mt-2" onclick="confirmAllocation('#1051', 'SKU-A102', 0)">
+                      <i class="fa-solid fa-link"></i> Keep Inbound Reservation
+                    </button>
+                  </div>
+
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- All Live Allocation Queues Table -->
+          <div class="section-container mt-4">
+            <h3 class="subsection-title">Full Inventory Allocation Ledger</h3>
+            <div class="table-responsive-card">
+              <table class="data-table" id="allocationLedgerTable">
+                <thead>
+                  <tr>
+                    <th>Order ID</th>
+                    <th>Priority</th>
+                    <th>SKU Requested</th>
+                    <th>Required Qty</th>
+                    <th>Allocated Qty</th>
+                    <th>Pending Inbound</th>
+                    <th>Allocation Status</th>
+                    <th>Reason / Decision Rationale</th>
+                    <th class="text-right">Action</th>
+                  </tr>
+                </thead>
+                <tbody id="allocationLedgerBody">
+                  <!-- Dynamically rendered via JS -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- ======================================================== -->
+        <!-- VIEW 6: SMART PICKING & 2D WAREHOUSE MAP                 -->
+        <!-- ======================================================== -->
+        <section class="view-section" id="view-picking">
+          <div class="view-header-bar">
+            <div>
+              <h1 class="view-title"><i class="fa-solid fa-dolly text-info"></i> Smart Picking & 2D Warehouse Route Optimizer</h1>
+              <p class="view-subtitle">Interactive warehouse floor map, Traveling Salesperson (TSP) heuristic route optimization, picker assignments, and live bottleneck detection.</p>
+            </div>
+            <div class="header-actions">
+              <button class="btn btn-secondary" id="recalculatePickRouteBtn">
+                <i class="fa-solid fa-route"></i> Recalculate Shortest Route
+              </button>
+            </div>
+          </div>
+
+          <!-- TOP: ACTIVE PICK SELECTION & ROUTE METRICS -->
+          <div class="pick-route-metrics-bar">
+            <div class="route-selector-group">
+              <label for="pickOrderSelect"><strong>Active Order to Pick:</strong></label>
+              <select id="pickOrderSelect" class="form-select-custom">
+                <option value="1042">Order #1042 (Apex Logistics - CRITICAL) - 3 SKUs</option>
+                <option value="1043">Order #1043 (Nexus Retail - HIGH) - 2 SKUs</option>
+                <option value="1045">Order #1045 (Vanguard Systems - HIGH) - 4 SKUs</option>
+                <option value="1048">Order #1048 (Global Imports - CRITICAL) - 2 SKUs</option>
+              </select>
+            </div>
+
+            <div class="metrics-chip">
+              <span class="chip-label">Optimized Distance</span>
+              <span class="chip-val" id="routeDistance">48 meters</span>
+            </div>
+
+            <div class="metrics-chip">
+              <span class="chip-label">Estimated Pick Time</span>
+              <span class="chip-val text-cyan" id="routeEstTime">3.5 minutes</span>
+            </div>
+
+            <div class="metrics-chip">
+              <span class="chip-label">Route Optimization Saved</span>
+              <span class="chip-val text-success" id="routeSavings">⚡ 41% Transit Time</span>
+            </div>
+
+            <div class="metrics-chip">
+              <span class="chip-label">Assigned Picker</span>
+              <span class="chip-val" id="routeAssignedPicker">Marcus Vance</span>
+            </div>
+          </div>
+
+          <!-- 2-COLUMN: INTERACTIVE 2D WAREHOUSE MAP + PICK CHECKLIST & ACTIONS -->
+          <div class="warehouse-map-layout mt-3">
+            
+            <!-- Interactive 2D Warehouse SVG Floor Plan -->
+            <div class="card card-dark map-container-card">
+              <div class="card-header-styled">
+                <div class="card-title-styled">
+                  <i class="fa-solid fa-map-location-dot text-cyan"></i>
+                  <span>Warehouse Floor Grid (Hub Alpha-4)</span>
+                </div>
+                <div class="map-legend">
+                  <span class="legend-item"><span class="legend-dot start"></span> Start Dock</span>
+                  <span class="legend-item"><span class="legend-dot active-pick"></span> Pick Waypoint</span>
+                  <span class="legend-item"><span class="legend-dot bottleneck"></span> Aisle 4 Congestion</span>
+                  <span class="legend-item"><span class="legend-dot pack-station"></span> Packing Dock</span>
+                </div>
+              </div>
+              <div class="card-body map-body">
+                
+                <!-- 2D Interactive Warehouse Grid UI -->
+                <div class="warehouse-grid-wrapper" id="warehouseGridWrapper">
+                  
+                  <!-- SVG Route Overlay for animated lines -->
+                  <svg class="warehouse-route-svg" id="warehouseRouteSvg" viewBox="0 0 700 420">
+                    <defs>
+                      <linearGradient id="routeGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" stop-color="#00f2fe" />
+                        <stop offset="100%" stop-color="#4facfe" />
+                      </linearGradient>
+                      <filter id="glow" x="-20%" y="-20%" width="140%" height="140%">
+                        <feGaussianBlur stdDeviation="3" result="glow"/>
+                        <feComposite in="SourceGraphic" in2="glow" operator="over"/>
+                      </filter>
+                    </defs>
+                    <!-- Animated path line rendered via JS -->
+                    <path id="animatedRoutePath" d="M 60,370 L 220,90 L 520,210 L 220,330 L 620,370" fill="none" stroke="url(#routeGradient)" stroke-width="4" stroke-dasharray="8,6" class="animated-path" filter="url(#glow)"/>
+                  </svg>
+
+                  <!-- Racks & Stations HTML Nodes -->
+                  <div class="warehouse-nodes-layer">
+                    
+                    <!-- Start Inbound / Staging -->
+                    <div class="wh-node dock-node start" id="node-start" style="left: 30px; top: 340px;">
+                      <div class="node-icon"><i class="fa-solid fa-play"></i></div>
+                      <div class="node-label">Start Dock</div>
+                    </div>
+
+                    <!-- ROW A -->
+                    <div class="wh-node rack-node" id="node-A1" style="left: 60px; top: 60px;">
+                      <div class="rack-code">A1</div>
+                      <div class="rack-items">Peripherals</div>
+                    </div>
+                    <div class="wh-node rack-node active-target" id="node-A2" style="left: 220px; top: 60px;">
+                      <div class="waypoint-badge">Stop 1</div>
+                      <div class="rack-code">A2</div>
+                      <div class="rack-items">SKU-A102</div>
+                    </div>
+                    <div class="wh-node rack-node" id="node-A3" style="left: 380px; top: 60px;">
+                      <div class="rack-code">A3</div>
+                      <div class="rack-items">Keyboards</div>
+                    </div>
+
+                    <!-- ROW B (Aisle 4 Bottleneck Zone) -->
+                    <div class="wh-node rack-node" id="node-B1" style="left: 60px; top: 180px;">
+                      <div class="rack-code">B1</div>
+                      <div class="rack-items">Audio Hub</div>
+                    </div>
+                    <div class="wh-node rack-node aisle-bottleneck" id="node-B2" style="left: 220px; top: 180px;">
+                      <div class="bottleneck-tag"><i class="fa-solid fa-triangle-exclamation"></i> +35%</div>
+                      <div class="rack-code">B2</div>
+                      <div class="rack-items">Aisle 4</div>
+                    </div>
+                    <div class="wh-node rack-node active-target" id="node-B3" style="left: 520px; top: 180px;">
+                      <div class="waypoint-badge">Stop 2</div>
+                      <div class="rack-code">B3</div>
+                      <div class="rack-items">SKU-C301</div>
+                    </div>
+
+                    <!-- ROW C -->
+                    <div class="wh-node rack-node active-target" id="node-C1" style="left: 220px; top: 300px;">
+                      <div class="waypoint-badge">Stop 3</div>
+                      <div class="rack-code">C1</div>
+                      <div class="rack-items">SKU-D405</div>
+                    </div>
+                    <div class="wh-node rack-node" id="node-C2" style="left: 380px; top: 300px;">
+                      <div class="rack-code">C2</div>
+                      <div class="rack-items">Cables</div>
+                    </div>
+                    <div class="wh-node rack-node" id="node-C3" style="left: 520px; top: 300px;">
+                      <div class="rack-code">C3</div>
+                      <div class="rack-items">Displays</div>
+                    </div>
+
+                    <!-- Destination Packing Dock -->
+                    <div class="wh-node dock-node end" id="node-pack" style="left: 590px; top: 340px;">
+                      <div class="node-icon"><i class="fa-solid fa-box-open"></i></div>
+                      <div class="node-label">Packing #1</div>
+                    </div>
+
+                  </div>
+                </div>
+
+                <!-- Interactive Route Step-by-Step Path Ribbon -->
+                <div class="route-ribbon-bar mt-2">
+                  <div class="ribbon-title">Optimal Sequence:</div>
+                  <div class="ribbon-steps" id="ribbonStepsContainer">
+                    <span class="r-step"><i class="fa-solid fa-location-dot"></i> Start Dock</span>
+                    <i class="fa-solid fa-arrow-right r-arrow"></i>
+                    <span class="r-step active">Rack A2 (7x SKU-A102)</span>
+                    <i class="fa-solid fa-arrow-right r-arrow"></i>
+                    <span class="r-step active">Rack B3 (2x SKU-C301)</span>
+                    <i class="fa-solid fa-arrow-right r-arrow"></i>
+                    <span class="r-step active">Rack C1 (1x SKU-D405)</span>
+                    <i class="fa-solid fa-arrow-right r-arrow"></i>
+                    <span class="r-step"><i class="fa-solid fa-box-open"></i> Packing Station 01</span>
+                  </div>
+                </div>
+
+              </div>
+            </div>
+
+            <!-- Right Column: Picker Action Console & Missing Item Reporter -->
+            <div class="card card-dark">
+              <div class="card-header-styled">
+                <div class="card-title-styled">
+                  <i class="fa-solid fa-clipboard-check text-success"></i>
+                  <span>Picker Handheld Execution Console</span>
+                </div>
+                <span class="badge badge-info" id="pickerStatusBadge">In Progress</span>
+              </div>
+              <div class="card-body">
+                
+                <div class="picker-profile-bar">
+                  <div class="avatar-circle">MV</div>
+                  <div class="picker-info">
+                    <div class="p-name">Marcus Vance (Picker #04)</div>
+                    <div class="p-score">Speed Score: <strong>98.4%</strong> • Zone: Aisle A-C</div>
+                  </div>
+                </div>
+
+                <!-- Pick Item Verification Checklist -->
+                <div class="pick-items-checklist mt-3" id="pickItemsChecklist">
+                  <div class="pick-item-row completed">
+                    <div class="pick-checkbox"><i class="fa-solid fa-circle-check text-success"></i></div>
+                    <div class="pick-desc">
+                      <div class="pick-sku">SKU-A102 • Wireless Keyboard</div>
+                      <div class="pick-loc"><i class="fa-solid fa-location-pin"></i> Location: Aisle 4 / Rack A2 / Shelf 2</div>
+                    </div>
+                    <div class="pick-qty-badge">7 / 7 Picked</div>
+                  </div>
+
+                  <div class="pick-item-row in-progress">
+                    <div class="pick-checkbox"><i class="fa-solid fa-circle-notch fa-spin text-cyan"></i></div>
+                    <div class="pick-desc">
+                      <div class="pick-sku">SKU-C301 • USB-C Fast Hub</div>
+                      <div class="pick-loc"><i class="fa-solid fa-location-pin"></i> Location: Aisle 2 / Rack B3 / Shelf 1</div>
+                    </div>
+                    <div class="pick-qty-badge">2 / 2 Picked</div>
+                  </div>
+
+                  <div class="pick-item-row">
+                    <div class="pick-checkbox"><i class="fa-regular fa-circle text-muted"></i></div>
+                    <div class="pick-desc">
+                      <div class="pick-sku">SKU-D405 • Laptop Stand Pro</div>
+                      <div class="pick-loc"><i class="fa-solid fa-location-pin"></i> Location: Aisle 1 / Rack C1 / Shelf 3</div>
+                    </div>
+                    <div class="pick-qty-badge">1 / 1 To Pick</div>
+                  </div>
+                </div>
+
+                <!-- Interactive Action Buttons -->
+                <div class="pick-action-buttons mt-4">
+                  <button class="btn btn-success w-100 mb-2" id="completePickAndSendPackingBtn">
+                    <i class="fa-solid fa-check-double"></i> Complete Pick & Send to Packing
+                  </button>
+                  <button class="btn btn-outline-danger w-100" id="reportMissingPickItemBtn">
+                    <i class="fa-solid fa-triangle-exclamation"></i> Report Missing Item / Exception
+                  </button>
+                </div>
+
+              </div>
+            </div>
+
+          </div>
+
+          <!-- ALL PICKERS STATUS TABLE -->
+          <div class="section-container mt-4">
+            <h3 class="subsection-title">Warehouse Picker Workforce Status</h3>
+            <div class="table-responsive-card">
+              <table class="data-table" id="pickersTable">
+                <thead>
+                  <tr>
+                    <th>Picker ID & Name</th>
+                    <th>Current Status</th>
+                    <th>Assigned Order</th>
+                    <th>Current Location</th>
+                    <th>Picks Completed Today</th>
+                    <th>Efficiency Rating</th>
+                    <th class="text-right">Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="pickersTableBody">
+                  <!-- Dynamically populated via JS -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- ======================================================== -->
+        <!-- VIEW 7: PACKING & QUALITY CHECK (QC)                     -->
+        <!-- ======================================================== -->
+        <section class="view-section" id="view-packing">
+          <div class="view-header-bar">
+            <div>
+              <h1 class="view-title"><i class="fa-solid fa-box-open text-purple"></i> Packing Management & 5-Point Quality Check (QC)</h1>
+              <p class="view-subtitle">Monitor packing stations, packaging integrity, barcode scanning, and multi-point QC inspection prior to dispatch manifesting.</p>
+            </div>
+          </div>
+
+          <!-- PACKING STATIONS GRID -->
+          <div class="packing-stations-grid" id="packingStationsGrid">
+            
+            <!-- Station 01 -->
+            <div class="station-card active">
+              <div class="station-header">
+                <div class="st-name"><i class="fa-solid fa-boxes-packing"></i> Packing Station 01</div>
+                <span class="badge badge-success">Active</span>
+              </div>
+              <div class="st-body">
+                <div class="st-order">Current Order: <strong>#1042</strong> (Apex Logistics)</div>
+                <div class="st-packer">Packer: Elena Rostova</div>
+                <div class="progress-bar-wrap mt-2">
+                  <div class="progress-info">
+                    <span>Packing Progress</span>
+                    <span id="st1ProgressVal">85%</span>
+                  </div>
+                  <div class="progress-bar">
+                    <div class="progress-fill fill-purple" id="st1ProgressFill" style="width: 85%;"></div>
+                  </div>
+                </div>
+              </div>
+              <div class="st-footer">
+                <button class="btn btn-sm btn-primary w-100" onclick="openQCInspectionModal('#1042')">
+                  <i class="fa-solid fa-clipboard-check"></i> Open QC Station
+                </button>
+              </div>
+            </div>
+
+            <!-- Station 02 -->
+            <div class="station-card available">
+              <div class="station-header">
+                <div class="st-name"><i class="fa-solid fa-boxes-packing"></i> Packing Station 02</div>
+                <span class="badge badge-info">Available</span>
+              </div>
+              <div class="st-body">
+                <div class="st-order text-muted">Awaiting Pick Arrival...</div>
+                <div class="st-packer">Packer: Liam O'Connor</div>
+                <div class="progress-bar-wrap mt-2">
+                  <div class="progress-info">
+                    <span>Station Queue</span>
+                    <span>0 Orders</span>
+                  </div>
+                  <div class="progress-bar">
+                    <div class="progress-fill fill-cyan" style="width: 0%;"></div>
+                  </div>
+                </div>
+              </div>
+              <div class="st-footer">
+                <button class="btn btn-sm btn-outline-secondary w-100" onclick="assignOrderToStation('02', '#1043')">
+                  <i class="fa-solid fa-arrow-down-to-bracket"></i> Assign Order #1043
+                </button>
+              </div>
+            </div>
+
+            <!-- Station 03 -->
+            <div class="station-card delayed">
+              <div class="station-header">
+                <div class="st-name"><i class="fa-solid fa-boxes-packing"></i> Packing Station 03</div>
+                <span class="badge badge-warning">Delayed</span>
+              </div>
+              <div class="st-body">
+                <div class="st-order">Current Order: <strong>#1040</strong> (BioMed Labs)</div>
+                <div class="st-packer">Packer: Devonte Reed</div>
+                <div class="delayed-alert-box mt-2">
+                  <i class="fa-solid fa-triangle-exclamation"></i>
+                  <span>Awaiting Custom Fragile Packaging Materials</span>
+                </div>
+              </div>
+              <div class="st-footer">
+                <button class="btn btn-sm btn-outline-warning w-100" onclick="resolveStationDelay('03')">
+                  <i class="fa-solid fa-wrench"></i> Resolve Materials Delay
+                </button>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- INTERACTIVE QUALITY CHECK WORKSTATION CONTAINER -->
+          <div class="card card-dark mt-4">
+            <div class="card-header-styled">
+              <div class="card-title-styled">
+                <i class="fa-solid fa-shield-halved text-success"></i>
+                <span>Quality Control (QC) Interactive Workstation — Order #1042</span>
+              </div>
+              <span class="badge badge-ai-live">Mandatory Pre-Dispatch Gate</span>
+            </div>
+            <div class="card-body">
+              <div class="qc-layout-grid">
+                
+                <!-- QC Checklist Left -->
+                <div class="qc-checklist-pane">
+                  <h4 class="qc-pane-title">5-Point Verification Protocol</h4>
+                  
+                  <div class="qc-check-item">
+                    <input type="checkbox" id="qcCheck1" class="qc-custom-check" checked>
+                    <label for="qcCheck1" class="qc-label">
+                      <span class="qc-label-title">1. Correct Product Match Verified</span>
+                      <span class="qc-label-desc">SKUs matched physical barcode scan against digital pick list</span>
+                    </label>
+                  </div>
+
+                  <div class="qc-check-item">
+                    <input type="checkbox" id="qcCheck2" class="qc-custom-check" checked>
+                    <label for="qcCheck2" class="qc-label">
+                      <span class="qc-label-title">2. Item Quantities Exact</span>
+                      <span class="qc-label-desc">Weight scale calibrated (Total 3.8 kg matches expected envelope)</span>
+                    </label>
+                  </div>
+
+                  <div class="qc-check-item">
+                    <input type="checkbox" id="qcCheck3" class="qc-custom-check" checked>
+                    <label for="qcCheck3" class="qc-label">
+                      <span class="qc-label-title">3. Physical Condition Verified (No Damage)</span>
+                      <span class="qc-label-desc">Visual inspection clean; seals intact; zero cosmetic defect</span>
+                    </label>
+                  </div>
+
+                  <div class="qc-check-item">
+                    <input type="checkbox" id="qcCheck4" class="qc-custom-check" checked>
+                    <label for="qcCheck4" class="qc-label">
+                      <span class="qc-label-title">4. Protective Cushioning & Void Fill Verified</span>
+                      <span class="qc-label-desc">Anti-static bubble wrap and corner guards applied</span>
+                    </label>
+                  </div>
+
+                  <div class="qc-check-item">
+                    <input type="checkbox" id="qcCheck5" class="qc-custom-check" checked>
+                    <label for="qcCheck5" class="qc-label">
+                      <span class="qc-label-title">5. Shipping Label & Barcode Legibility</span>
+                      <span class="qc-label-desc">FedEx 2D Matrix readable with 100% scan clarity</span>
+                    </label>
+                  </div>
+                </div>
+
+                <!-- QC Decision Gate Right -->
+                <div class="qc-decision-pane">
+                  <div class="qc-status-visual" id="qcStatusVisual">
+                    <div class="qc-badge-large pass" id="qcBadgeLarge">
+                      <i class="fa-solid fa-circle-check"></i>
+                      <span>QC READY TO PASS</span>
+                    </div>
+                    <p class="qc-summary-text" id="qcSummaryText">All 5 safety and compliance checks satisfied. Order #1042 is authorized for carrier manifest and immediate dispatch.</p>
+                  </div>
+
+                  <div class="qc-actions-wrap mt-3">
+                    <button class="btn btn-success btn-lg w-100 mb-2" id="passQCBtn" onclick="executeQCPass('#1042')">
+                      <i class="fa-solid fa-check"></i> QC PASSED → Ready for Dispatch
+                    </button>
+                    <button class="btn btn-outline-danger w-100" id="failQCBtn" onclick="executeQCFail('#1042')">
+                      <i class="fa-solid fa-xmark"></i> QC FAILED → Create Exception Ticket
+                    </button>
+                  </div>
+                </div>
+
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ======================================================== -->
+        <!-- VIEW 8: EXCEPTION CENTER & RESOLVER                      -->
+        <!-- ======================================================== -->
+        <section class="view-section" id="view-exceptions">
+          <div class="view-header-bar">
+            <div>
+              <h1 class="view-title"><i class="fa-solid fa-triangle-exclamation text-danger"></i> Warehouse Exception Center & AI Root Cause Resolver</h1>
+              <p class="view-subtitle">Incident diagnostics for missing stock, damaged units, picking bottlenecks, and quality failures with automated resolution pathways.</p>
+            </div>
+            <div class="header-actions">
+              <button class="btn btn-primary" id="openCreateExceptionModalBtn">
+                <i class="fa-solid fa-plus"></i> Log New Incident
+              </button>
+            </div>
+          </div>
+
+          <!-- Exception Severity KPI Strip -->
+          <div class="grid-4-col">
+            <div class="mini-kpi-card danger">
+              <span class="m-label">Active Exceptions</span>
+              <span class="m-val" id="exActiveCount">2</span>
+            </div>
+            <div class="mini-kpi-card warning">
+              <span class="m-label">Awaiting Resolution</span>
+              <span class="m-val" id="exAwaitingCount">2</span>
+            </div>
+            <div class="mini-kpi-card success">
+              <span class="m-label">Resolved Today</span>
+              <span class="m-val" id="exResolvedCount">14</span>
+            </div>
+            <div class="mini-kpi-card info">
+              <span class="m-label">Avg AI Resolution Time</span>
+              <span class="m-val">4.2 min</span>
+            </div>
+          </div>
+
+          <!-- DYNAMIC EXCEPTION INCIDENT CARDS -->
+          <div class="exceptions-container mt-4" id="exceptionsContainer">
+            <!-- Dynamically populated via JS -->
+          </div>
+        </section>
+
+        <!-- ======================================================== -->
+        <!-- VIEW 9: DISPATCH & CARRIER MANAGEMENT                    -->
+        <!-- ======================================================== -->
+        <section class="view-section" id="view-dispatch">
+          <div class="view-header-bar">
+            <div>
+              <h1 class="view-title"><i class="fa-solid fa-truck-fast text-cyan"></i> Dispatch Management & Carrier Manifests</h1>
+              <p class="view-subtitle">Carrier handoffs (FedEx, DHL, UPS, Fleet), live tracking generation, shipping labels, and dock staging.</p>
+            </div>
+            <div class="header-actions">
+              <button class="btn btn-success" id="dispatchAllReadyBtn">
+                <i class="fa-solid fa-truck-ramp-box"></i> Dispatch All Ready Shipments
+              </button>
+            </div>
+          </div>
+
+          <!-- Active Carrier Fleet Status -->
+          <div class="grid-4-col mb-3">
+            <div class="carrier-card">
+              <div class="carrier-logo fedex"><i class="fa-solid fa-truck"></i> FedEx Priority</div>
+              <div class="carrier-meta">Pickup: <strong>14:00 (In 45m)</strong></div>
+              <div class="carrier-loads">3 Shipments Staged</div>
+            </div>
+            <div class="carrier-card">
+              <div class="carrier-logo dhl"><i class="fa-solid fa-plane-departure"></i> DHL Express</div>
+              <div class="carrier-meta">Pickup: <strong>15:30</strong></div>
+              <div class="carrier-loads">2 Shipments Staged</div>
+            </div>
+            <div class="carrier-card">
+              <div class="carrier-logo ups"><i class="fa-solid fa-box"></i> UPS Ground</div>
+              <div class="carrier-meta">Pickup: <strong>17:00</strong></div>
+              <div class="carrier-loads">4 Shipments Staged</div>
+            </div>
+            <div class="carrier-card">
+              <div class="carrier-logo fleet"><i class="fa-solid fa-van-shuttle"></i> Dedicated Fleet</div>
+              <div class="carrier-meta">Status: <strong>Dock Bay 04</strong></div>
+              <div class="carrier-loads">Local Same-Day</div>
+            </div>
+          </div>
+
+          <!-- DISPATCH QUEUE TABLE -->
+          <div class="table-responsive-card">
+            <table class="data-table" id="dispatchTable">
+              <thead>
+                <tr>
+                  <th>Order ID</th>
+                  <th>Customer</th>
+                  <th>Package Type</th>
+                  <th>Carrier</th>
+                  <th>Tracking Number</th>
+                  <th>Dispatch Time</th>
+                  <th>Expected Delivery</th>
+                  <th>Status</th>
+                  <th class="text-right">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="dispatchTableBody">
+                <!-- Dynamically populated via JS -->
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- ======================================================== -->
+        <!-- VIEW 10: DEMAND FORECAST & RESTOCK REORDER ENGINE         -->
+        <!-- ======================================================== -->
+        <section class="view-section" id="view-restock">
+          <div class="view-header-bar">
+            <div>
+              <h1 class="view-title"><i class="fa-solid fa-cart-arrow-down text-warning"></i> Predictive Reorder & Restocking Engine</h1>
+              <p class="view-subtitle">Stockout risk forecasting using Average Daily Demand (ADD), Days of Inventory Remaining (DOIR), and supplier lead times.</p>
+            </div>
+            <div class="header-actions">
+              <button class="btn btn-primary" id="autoGenerateAllPOsBtn">
+                <i class="fa-solid fa-file-invoice"></i> Auto-Generate Suggested POs
+              </button>
+            </div>
+          </div>
+
+          <!-- Reorder Formula Banner -->
+          <div class="card card-dark mb-3">
+            <div class="card-body">
+              <div class="reorder-formula-explainer">
+                <div class="r-item">
+                  <span class="r-label">Days of Inventory Remaining (DOIR)</span>
+                  <span class="r-formula">Available Stock ÷ Average Daily Demand</span>
+                </div>
+                <div class="r-divider">→</div>
+                <div class="r-item">
+                  <span class="r-label">Stockout Trigger Condition</span>
+                  <span class="r-formula text-danger">DOIR &le; Supplier Lead Time (Days)</span>
+                </div>
+                <div class="r-divider">→</div>
+                <div class="r-item">
+                  <span class="r-label">Recommended EOQ Order Qty</span>
+                  <span class="r-formula text-success">(Daily Demand × Safety Days) + Reorder Buffer</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- REORDER CANDIDATES TABLE -->
+          <div class="table-responsive-card">
+            <table class="data-table" id="restockTable">
+              <thead>
+                <tr>
+                  <th>SKU</th>
+                  <th>Product Name</th>
+                  <th>Available Stock</th>
+                  <th>Avg Daily Demand</th>
+                  <th>Days of Coverage</th>
+                  <th>Supplier Lead Time</th>
+                  <th>Reorder Urgency</th>
+                  <th>Suggested PO Quantity</th>
+                  <th class="text-right">Action</th>
+                </tr>
+              </thead>
+              <tbody id="restockTableBody">
+                <!-- Dynamically populated via JS -->
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- ======================================================== -->
+        <!-- VIEW 11: ANALYTICS & BOTTLENECK HEATMAPS                 -->
+        <!-- ======================================================== -->
+        <section class="view-section" id="view-analytics">
+          <div class="view-header-bar">
+            <div>
+              <h1 class="view-title"><i class="fa-solid fa-chart-line text-cyan"></i> Warehouse Operations & Fulfillment Analytics</h1>
+              <p class="view-subtitle">Throughput velocity, picker productivity, aisle picking congestion heatmaps, and on-time SLA fulfillment.</p>
+            </div>
+            <div class="header-actions">
+              <select id="analyticsTimeframe" class="form-select-custom">
+                <option value="today">Today (Real-time Shift)</option>
+                <option value="week">Past 7 Days</option>
+                <option value="month">Past 30 Days</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Analytics KPI Ribbon -->
+          <div class="grid-4-col mb-4">
+            <div class="metric-glass-card">
+              <div class="metric-title">ON-TIME DISPATCH SLA</div>
+              <div class="metric-big-num text-success">98.4%</div>
+              <div class="metric-foot text-success"><i class="fa-solid fa-arrow-trend-up"></i> +1.2% this week</div>
+            </div>
+            <div class="metric-glass-card">
+              <div class="metric-title">AVG FULFILLMENT CYCLE TIME</div>
+              <div class="metric-big-num text-cyan">24.5 <span class="metric-unit">min</span></div>
+              <div class="metric-foot text-cyan"><i class="fa-solid fa-bolt"></i> Target: &lt; 30 min</div>
+            </div>
+            <div class="metric-glass-card">
+              <div class="metric-title">TOTAL PICKS COMPLETED</div>
+              <div class="metric-big-num">342 <span class="metric-unit">items</span></div>
+              <div class="metric-foot text-primary"><i class="fa-solid fa-person-walking"></i> 5 Active pickers</div>
+            </div>
+            <div class="metric-glass-card">
+              <div class="metric-title">EXCEPTION RESOLUTION RATE</div>
+              <div class="metric-big-num text-purple">95.8%</div>
+              <div class="metric-foot text-purple"><i class="fa-solid fa-shield-check"></i> Under 5 min average</div>
+            </div>
+          </div>
+
+          <!-- 4 RICH CHART.JS GRAPHS GRID -->
+          <div class="charts-grid-2x2">
+            
+            <!-- Chart 1: Order Velocity & Fulfillment Rate -->
+            <div class="card card-dark">
+              <div class="card-header-styled">
+                <div class="card-title-styled">
+                  <i class="fa-solid fa-chart-area text-cyan"></i>
+                  <span>Hourly Order Inflow vs Dispatch Rate</span>
+                </div>
+              </div>
+              <div class="card-body chart-card-body">
+                <canvas id="orderVelocityChart"></canvas>
+              </div>
+            </div>
+
+            <!-- Chart 2: Warehouse Aisle Picking Congestion & Bottlenecks -->
+            <div class="card card-dark">
+              <div class="card-header-styled">
+                <div class="card-title-styled">
+                  <i class="fa-solid fa-chart-simple text-warning"></i>
+                  <span>Aisle Picking Time (Congestion Bottlenecks)</span>
+                </div>
+                <span class="badge badge-warning">Aisle 4 Alert</span>
+              </div>
+              <div class="card-body chart-card-body">
+                <canvas id="aisleBottleneckChart"></canvas>
+              </div>
+            </div>
+
+            <!-- Chart 3: Stock Health Distribution -->
+            <div class="card card-dark">
+              <div class="card-header-styled">
+                <div class="card-title-styled">
+                  <i class="fa-solid fa-chart-pie text-success"></i>
+                  <span>Inventory Health Distribution</span>
+                </div>
+              </div>
+              <div class="card-body chart-card-body">
+                <canvas id="stockHealthChart"></canvas>
+              </div>
+            </div>
+
+            <!-- Chart 4: Picker Productivity & Station Utilization -->
+            <div class="card card-dark">
+              <div class="card-header-styled">
+                <div class="card-title-styled">
+                  <i class="fa-solid fa-user-gear text-purple"></i>
+                  <span>Picker Speed & Station Efficiency</span>
+                </div>
+              </div>
+              <div class="card-body chart-card-body">
+                <canvas id="pickerProductivityChart"></canvas>
+              </div>
+            </div>
+
+          </div>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <!-- ======================================================== -->
+  <!-- MODALS & OVERLAYS                                        -->
+  <!-- ======================================================== -->
+
+  <!-- 1. 15-STEP INTERACTIVE GUIDED DEMO SCENARIO MODAL -->
+  <div class="modal-backdrop" id="demoScenarioModal">
+    <div class="modal-dialog modal-xl modal-demo-theme">
+      <div class="modal-content">
+        <div class="modal-header">
+          <div class="modal-title-wrap">
+            <div class="demo-sparkle-badge"><i class="fa-solid fa-wand-magic-sparkles"></i> LIVE WALKTHROUGH</div>
+            <h2 class="modal-heading">SmartStock AI: 15-Step Intelligent Workflow Simulation</h2>
+            <p class="modal-subheading">Experience how SmartStock AI detects inventory conflicts, recalculates order priorities, reroutes pickers, resolves exceptions, and dispatches in real-time.</p>
+          </div>
+          <button class="modal-close-btn" onclick="closeModal('demoScenarioModal')">
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+        </div>
+        <div class="modal-body">
+          
+          <!-- Progress Step Tracker -->
+          <div class="demo-stepper-header">
+            <div class="demo-step-counter">
+              Step <span id="demoCurrentStepNum">1</span> of 15
+            </div>
+            <div class="demo-step-title" id="demoStepTitle">
+              1. Urgent Order #1042 Arrives with Critical Priority
+            </div>
+            <div class="demo-progress-bar">
+              <div class="demo-progress-fill" id="demoProgressFill" style="width: 6.6%;"></div>
+            </div>
+          </div>
+
+          <!-- Step Content Interactive Sandbox -->
+          <div class="demo-step-body" id="demoStepBody">
+            <!-- Dynamically populated via JS for each of the 15 steps -->
+          </div>
+
+          <!-- Simulated Live Decision Console Box -->
+          <div class="demo-console-box">
+            <div class="console-title">
+              <i class="fa-solid fa-terminal"></i> AI Engine Live Execution Stream
+            </div>
+            <div class="console-log-text" id="demoConsoleLog">
+              [SYSTEM INIT] Scenario initialized. Simulating real-world warehouse stress test...
+            </div>
+          </div>
+
+        </div>
+        <div class="modal-footer">
+          <div class="demo-controls-left">
+            <button class="btn btn-secondary btn-sm" id="demoAutoPlayBtn" onclick="toggleDemoAutoPlay()">
+              <i class="fa-solid fa-play" id="demoAutoPlayIcon"></i> Auto-Play Demo
+            </button>
+            <button class="btn btn-outline-secondary btn-sm" onclick="restartDemoScenario()">
+              <i class="fa-solid fa-arrows-rotate"></i> Reset
+            </button>
+          </div>
+          <div class="demo-controls-right">
+            <button class="btn btn-secondary" id="demoPrevStepBtn" onclick="prevDemoStep()" disabled>
+              <i class="fa-solid fa-arrow-left"></i> Previous
+            </button>
+            <button class="btn btn-primary pulse-glow" id="demoNextStepBtn" onclick="nextDemoStep()">
+              Next Step <i class="fa-solid fa-arrow-right"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. CREATE NEW ORDER MODAL -->
+  <div class="modal-backdrop" id="createOrderModal">
+    <div class="modal-dialog modal-lg">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2 class="modal-heading"><i class="fa-solid fa-cart-plus text-primary"></i> Create New Fulfillment Order</h2>
+          <button class="modal-close-btn" onclick="closeModal('createOrderModal')"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        <div class="modal-body">
+          <form id="newOrderForm" onsubmit="handleCreateNewOrder(event)">
+            
+            <div class="form-row">
+              <div class="form-group col-6">
+                <label for="newOrderCustomer">Customer Name *</label>
+                <input type="text" id="newOrderCustomer" class="form-input" required placeholder="e.g. Apex Global Technologies">
+              </div>
+              <div class="form-group col-6">
+                <label for="newOrderTier">Customer Tier *</label>
+                <select id="newOrderTier" class="form-select-custom w-100" onchange="calculateNewOrderLiveScore()">
+                  <option value="Enterprise">Enterprise SLA (100 pts - 40% weight)</option>
+                  <option value="VIP">VIP Merchant (80 pts - 40% weight)</option>
+                  <option value="Standard">Standard Retail (50 pts - 40% weight)</option>
+                  <option value="Economy">Economy (25 pts - 40% weight)</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group col-6">
+                <label for="newOrderUrgency">Delivery Urgency *</label>
+                <select id="newOrderUrgency" class="form-select-custom w-100" onchange="calculateNewOrderLiveScore()">
+                  <option value="Same-Day">Same-Day Express (100 pts - 30% weight)</option>
+                  <option value="Next-Day">Next-Day Priority (80 pts - 30% weight)</option>
+                  <option value="Standard-2Day">Standard 2-Day (50 pts - 30% weight)</option>
+                  <option value="Ground-5Day">Ground 5-Day (20 pts - 30% weight)</option>
+                </select>
+              </div>
+              <div class="form-group col-6">
+                <label for="newOrderPayment">Payment Status</label>
+                <select id="newOrderPayment" class="form-select-custom w-100">
+                  <option value="Paid">Prepaid & Verified</option>
+                  <option value="Net-30">Corporate Net-30 Approved</option>
+                  <option value="Pending">Payment Verification Pending</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- Items Picker Section -->
+            <div class="form-section-title mt-3">Select Products & Quantities</div>
+            <div class="order-items-builder" id="orderItemsBuilder">
+              <div class="item-builder-row">
+                <select class="form-select-custom item-sku-select" required onchange="calculateNewOrderLiveScore()">
+                  <option value="SKU-A102">SKU-A102 - Wireless Keyboard (Avail: 7)</option>
+                  <option value="SKU-B204">SKU-B204 - Wireless Mouse (Avail: 12)</option>
+                  <option value="SKU-C301">SKU-C301 - USB-C Hub Fast (Avail: 0 - Out)</option>
+                  <option value="SKU-D405">SKU-D405 - Laptop Stand Pro (Avail: 45)</option>
+                  <option value="SKU-E501">SKU-E501 - Bluetooth Speaker (Avail: 28)</option>
+                </select>
+                <input type="number" class="form-input item-qty-input" min="1" max="100" value="2" required onchange="calculateNewOrderLiveScore()">
+                <button type="button" class="btn btn-xs btn-outline-danger" onclick="removeOrderBuilderRow(this)"><i class="fa-solid fa-trash"></i></button>
+              </div>
+            </div>
+            <button type="button" class="btn btn-xs btn-secondary mt-2" onclick="addOrderBuilderRow()"><i class="fa-solid fa-plus"></i> Add Another SKU</button>
+
+            <!-- Real-time Priority Calculator Live Preview -->
+            <div class="priority-live-calc-box mt-3">
+              <div class="calc-label">Calculated AI Priority Score:</div>
+              <div class="calc-result">
+                <span class="score-pill critical" id="newOrderCalculatedScore">94 / 100</span>
+                <span class="priority-level-badge" id="newOrderCalculatedLevel">CRITICAL PRIORITY</span>
+              </div>
+            </div>
+
+            <div class="modal-footer mt-4">
+              <button type="button" class="btn btn-secondary" onclick="closeModal('createOrderModal')">Cancel</button>
+              <button type="submit" class="btn btn-primary"><i class="fa-solid fa-check"></i> Submit Order into Pipeline</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3. ORDER DETAILS & LIFECYCLE DRAWER / MODAL -->
+  <div class="modal-backdrop" id="orderDetailsModal">
+    <div class="modal-dialog modal-lg">
+      <div class="modal-content">
+        <div class="modal-header">
+          <div class="modal-title-wrap">
+            <h2 class="modal-heading" id="orderModalTitle">Order #1042 Details</h2>
+            <span class="score-pill critical" id="orderModalScoreBadge">Score: 92 (CRITICAL)</span>
+          </div>
+          <button class="modal-close-btn" onclick="closeModal('orderDetailsModal')"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        <div class="modal-body" id="orderDetailsModalBody">
+          <!-- Populated via JS -->
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 4. QUALITY CHECK INSPECTION MODAL -->
+  <div class="modal-backdrop" id="qcModal">
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2 class="modal-heading"><i class="fa-solid fa-shield-halved text-success"></i> Quality Check Inspection Gate</h2>
+          <button class="modal-close-btn" onclick="closeModal('qcModal')"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        <div class="modal-body" id="qcModalBody">
+          <!-- Dynamically populated via JS -->
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 5. CREATE EXCEPTION MODAL -->
+  <div class="modal-backdrop" id="createExceptionModal">
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2 class="modal-heading"><i class="fa-solid fa-triangle-exclamation text-danger"></i> Log Warehouse Incident Ticket</h2>
+          <button class="modal-close-btn" onclick="closeModal('createExceptionModal')"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        <div class="modal-body">
+          <form id="createExceptionForm" onsubmit="handleCreateException(event)">
+            <div class="form-group mb-3">
+              <label for="exTypeSelect">Exception Type *</label>
+              <select id="exTypeSelect" class="form-select-custom w-100" required>
+                <option value="Missing Item">Missing Item in Expected Bin</option>
+                <option value="Damaged Stock">Damaged Item Found During Pick/Pack</option>
+                <option value="Inventory Shortage">Inventory Shortage & Allocation Conflict</option>
+                <option value="Quality Failure">Quality Inspection (QC) Failed</option>
+                <option value="Picker Delay">Picking Route Transit Delay / Congestion</option>
+                <option value="Carrier Delayed">Carrier Missed Pickup Manifest</option>
+              </select>
+            </div>
+
+            <div class="form-group mb-3">
+              <label for="exOrderInput">Related Order ID / SKU</label>
+              <input type="text" id="exOrderInput" class="form-input" placeholder="e.g. #1042 or SKU-A102">
+            </div>
+
+            <div class="form-group mb-3">
+              <label for="exLocationInput">Warehouse Location</label>
+              <input type="text" id="exLocationInput" class="form-input" placeholder="e.g. Aisle 4 / Rack B2">
+            </div>
+
+            <div class="form-group mb-3">
+              <label for="exDescription">Problem Description *</label>
+              <textarea id="exDescription" class="form-input" rows="3" required placeholder="Describe what was observed..."></textarea>
+            </div>
+
+            <div class="modal-footer">
+              <button type="button" class="btn btn-secondary" onclick="closeModal('createExceptionModal')">Cancel</button>
+              <button type="submit" class="btn btn-danger"><i class="fa-solid fa-bolt"></i> Log Exception & Trigger AI Diagnostic</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 6. SHIPPING LABEL & MANIFEST VIEWER MODAL -->
+  <div class="modal-backdrop" id="shippingLabelModal">
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2 class="modal-heading"><i class="fa-solid fa-barcode text-cyan"></i> Official Carrier Shipping Label</h2>
+          <button class="modal-close-btn" onclick="closeModal('shippingLabelModal')"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        <div class="modal-body" id="shippingLabelBody">
+          <!-- Populated via JS -->
+        </div>
+        <div class="modal-footer">
+          <button class="btn btn-secondary" onclick="closeModal('shippingLabelModal')">Close</button>
+          <button class="btn btn-primary" onclick="printShippingLabel()"><i class="fa-solid fa-print"></i> Print Label</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICATION CONTAINER -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <!-- Main JavaScript File -->
+  <script src="script.js"></script>
+</body>
+</html>
